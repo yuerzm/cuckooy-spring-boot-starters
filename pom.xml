@@ -11,9 +11,9 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.cuckooy.ocpp</groupId>
+    <groupId>com.cuckooy.starter</groupId>
     <artifactId>cuckooy-spring-boot-starters</artifactId>
-    <version>1.0.0</version>
+    <version>${revision}</version>
     <packaging>pom</packaging>
 
     <name>Cuckooy Spring Boot Starters</name>
@@ -27,6 +27,7 @@
             <distribution>repo</distribution>
         </license>
     </licenses>
+
     <developers>
         <developer>
             <id>yuerzm</id>
@@ -34,7 +35,9 @@
             <url>https://gitee.com/yuerzm</url>
         </developer>
     </developers>
-    <scm child.scm.connection.inherit.append.path="false" child.scm.developerConnection.inherit.append.path="false" child.scm.url.inherit.append.path="false">
+
+    <scm child.scm.connection.inherit.append.path="false" child.scm.developerConnection.inherit.append.path="false"
+         child.scm.url.inherit.append.path="false">
         <connection>scm:git:https://gitee.com/yuerzm/cuckooy-spring-boot-starters.git</connection>
         <developerConnection>scm:git:ssh://git@gitee.com/yuerzm/cuckooy-spring-boot-starters.git</developerConnection>
         <url>https://gitee.com/yuerzm/cuckooy-spring-boot-starters</url>
@@ -45,8 +48,14 @@
     </modules>
 
     <properties>
+        <revision>1.1.0</revision>
         <java.version>21</java.version>
         <clickhouse-client-v2.version>0.11.3</clickhouse-client-v2.version>
+
+        <!-- Plugin versions -->
+        <spring-boot-starter-parent.version>4.2.0</spring-boot-starter-parent.version>
+        <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
+        <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
     </properties>
 
     <dependencyManagement>
@@ -70,7 +79,9 @@
                         <executions>
                             <execution>
                                 <id>attach-sources</id>
-                                <goals><goal>jar-no-fork</goal></goals>
+                                <goals>
+                                    <goal>jar-no-fork</goal>
+                                </goals>
                             </execution>
                         </executions>
                     </plugin>
@@ -80,14 +91,16 @@
                         <executions>
                             <execution>
                                 <id>attach-javadocs</id>
-                                <goals><goal>jar</goal></goals>
+                                <goals>
+                                    <goal>jar</goal>
+                                </goals>
                             </execution>
                         </executions>
                     </plugin>
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-gpg-plugin</artifactId>
-                        <version>3.2.8</version>
+                        <version>${maven-gpg-plugin.version}</version>
                         <configuration>
                             <keyname>${gpg.keyFingerprint}</keyname>
                             <bestPractices>true</bestPractices>
@@ -96,14 +109,16 @@
                             <execution>
                                 <id>sign-artifacts</id>
                                 <phase>verify</phase>
-                                <goals><goal>sign</goal></goals>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
                             </execution>
                         </executions>
                     </plugin>
                     <plugin>
                         <groupId>org.sonatype.central</groupId>
                         <artifactId>central-publishing-maven-plugin</artifactId>
-                        <version>0.12.0</version>
+                        <version>${central-publishing-maven-plugin.version}</version>
                         <extensions>true</extensions>
                         <configuration>
                             <publishingServerId>central</publishingServerId>
@@ -115,4 +130,16 @@
             </build>
         </profile>
     </profiles>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-deploy-plugin</artifactId>
+                <configuration>
+                    <skip>true</skip>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

@@ -5,9 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>com.cuckooy.ocpp</groupId>
+        <groupId>com.cuckooy.starter</groupId>
         <artifactId>cuckooy-spring-boot-starters</artifactId>
-        <version>1.0.0</version>
+        <version>${revision}</version>
     </parent>
 
     <artifactId>cuckooy-spring-boot-starter-clickhouse</artifactId>
