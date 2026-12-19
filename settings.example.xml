@@ -6,4 +6,13 @@
             <password>${env.CENTRAL_PASSWORD}</password>
         </server>
     </servers>
+
+    <profiles>
+        <profile>
+            <id>central</id>
+            <properties>
+                <gpg.keyFingerprint>${env.KEY_Fingerprint}</gpg.keyFingerprint>
+            </properties>
+        </profile>
+    </profiles>
 </settings>
