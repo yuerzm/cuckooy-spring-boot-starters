@@ -5,14 +5,10 @@
             <username>${env.CENTRAL_USERNAME}</username>
             <password>${env.CENTRAL_PASSWORD}</password>
         </server>
+        <server>
+            <id>gpg.passphrase</id>
+            <passphrase>${env.MAVEN_GPG_PASSPHRASE}</passphrase>
+        </server>
     </servers>
 
-    <profiles>
-        <profile>
-            <id>central</id>
-            <properties>
-                <gpg.keyFingerprint>${env.KEY_Fingerprint}</gpg.keyFingerprint>
-            </properties>
-        </profile>
-    </profiles>
 </settings>
